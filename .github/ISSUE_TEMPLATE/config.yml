@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Account, billing or credits
+    url: mailto:team@archee.studio
+    about: Questions about your account, payments or credits.
+  - name: Docs
+    url: https://docs.archee.studio
+    about: Guides for starting a design, working with drawings and checking results.
