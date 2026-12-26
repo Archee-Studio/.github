@@ -18,6 +18,7 @@ Then more people get to build, and more places get the pump.
 | [vellum](https://github.com/Archee-Studio/vellum) | The headless AutoCAD agents love, written in Blood. |
 | [gearbox](https://github.com/Archee-Studio/gearbox) | A real gearbox, written as text. Every size, every load, every sum. |
 | [linesman](https://github.com/Archee-Studio/linesman) | Can agents do proper mechanical work yet? |
+| [rollout](https://github.com/Archee-Studio/rollout) | How we launch everything. |
 
 [App](https://app.archee.studio) · [Website](https://archee.studio) · [Docs](https://docs.archee.studio) · [team@archee.studio](mailto:team@archee.studio)
 

@@ -24,4 +24,5 @@ We build the agents that build the machines that build the world, so that more p
 | [vellum](https://github.com/Archee-Studio/vellum) | the drawing engine |
 | [gearbox](https://github.com/Archee-Studio/gearbox) | a real machine, with every sum |
 | [linesman](https://github.com/Archee-Studio/linesman) | the benchmark |
+| [rollout](https://github.com/Archee-Studio/rollout) | the launch videos, and the guide we launch with |
 | [homebrew-tap](https://github.com/Archee-Studio/homebrew-tap) | installs all of it |
