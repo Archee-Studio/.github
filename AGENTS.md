@@ -20,7 +20,7 @@ We build the agents that build the machines that build the world, so that more p
 | Repository | How it connects |
 | --- | --- |
 | [archee-studio](https://github.com/Archee-Studio/archee-studio) | the app |
-| arc | the language machines are written in |
+| [arc](https://github.com/Archee-Studio/arc) | the language machines are written in |
 | [vellum](https://github.com/Archee-Studio/vellum) | the drawing engine |
 | [gearbox](https://github.com/Archee-Studio/gearbox) | a real machine, with every sum |
 | [linesman](https://github.com/Archee-Studio/linesman) | the benchmark |
