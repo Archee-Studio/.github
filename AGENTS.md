@@ -2,6 +2,8 @@
 
 What every Archee repository shares, and the page people see at [github.com/Archee-Studio](https://github.com/Archee-Studio).
 
+We build the agents that build the machines that build the world, so that more people get to build and more places get the pump. Its part: the first page a stranger reads.
+
 | Path | Holds |
 | --- | --- |
 | `README.md` | what this repository is |
@@ -12,3 +14,14 @@ What every Archee repository shares, and the page people see at [github.com/Arch
 - A repository appears on the front page once it is public. Its line there is its GitHub description, word for word.
 - Commits and pull request titles read `type(scope): what changed`.
 - Commits, pull requests and issues credit people only.
+
+## Around it
+
+| Repository | How it connects |
+| --- | --- |
+| [archee-studio](https://github.com/Archee-Studio/archee-studio) | the app |
+| arc | the language machines are written in |
+| [vellum](https://github.com/Archee-Studio/vellum) | the drawing engine |
+| [gearbox](https://github.com/Archee-Studio/gearbox) | a real machine, with every sum |
+| [linesman](https://github.com/Archee-Studio/linesman) | the benchmark |
+| [homebrew-tap](https://github.com/Archee-Studio/homebrew-tap) | installs all of it |
