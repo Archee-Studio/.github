@@ -1,12 +1,12 @@
 name: Feature request
-description: Something you would like Archee to do.
+description: Something you would like to be able to do.
 labels: [feature request]
 body:
   - type: textarea
     id: need
     attributes:
       label: What you are trying to do
-      description: The design task, and where Archee falls short today.
+      description: The job, and where you get stuck today.
     validations:
       required: true
   - type: textarea

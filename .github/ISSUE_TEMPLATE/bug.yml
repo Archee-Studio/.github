@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Archee did not work as expected.
+description: Something did not work as you expected.
 labels: [bug]
 body:
   - type: textarea
@@ -10,17 +10,12 @@ body:
     validations:
       required: true
   - type: input
-    id: where
+    id: version
     attributes:
-      label: Where
-      description: The page or project, and the approximate time (with your time zone).
-  - type: dropdown
-    id: surface
-    attributes:
-      label: Using
-      options: [Web app, Desktop app, Command line]
+      label: Version and system
+      description: For example, 0.1.0 on Windows 11. In the web app, give the page and the time with your time zone.
   - type: textarea
     id: files
     attributes:
       label: Screenshots or files
-      description: Optional. Do not attach anything you would not want to be public.
+      description: Issues are public. Leave out anything you would not share.
