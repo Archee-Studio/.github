@@ -16,6 +16,7 @@ Then more people get to build, and more places get the pump.
 | --- | --- |
 | [archee-studio](https://github.com/Archee-Studio/archee-studio) | The open source mechanical agent. |
 | [vellum](https://github.com/Archee-Studio/vellum) | The headless AutoCAD agents love, written in Blood. |
+| [gearbox](https://github.com/Archee-Studio/gearbox) | A real gearbox, written as text. Every size, every load, every sum. |
 | [linesman](https://github.com/Archee-Studio/linesman) | Can agents do proper mechanical work yet? |
 
 [App](https://app.archee.studio) · [Website](https://archee.studio) · [Docs](https://docs.archee.studio) · [team@archee.studio](mailto:team@archee.studio)
