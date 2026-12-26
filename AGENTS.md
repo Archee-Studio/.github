@@ -4,6 +4,7 @@ What every Archee repository shares, and the page people see at [github.com/Arch
 
 | Path | Holds |
 | --- | --- |
+| `README.md` | what this repository is |
 | `profile` | the front page and its banner |
 | `.github/ISSUE_TEMPLATE` | the issue forms for every repository without its own |
 | `SECURITY.md` | how to report a vulnerability, for every repository without its own |
