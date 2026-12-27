@@ -21,7 +21,7 @@ We build the agents that build the machines that build the world, so that more p
 | --- | --- |
 | [archee-studio](https://github.com/Archee-Studio/archee-studio) | the app |
 | [arc](https://github.com/Archee-Studio/arc) | the language machines are written in |
-| [vellum](https://github.com/Archee-Studio/vellum) | the drawing engine |
+| [cadaver](https://github.com/Archee-Studio/cadaver) | the drawing engine |
 | [gearbox](https://github.com/Archee-Studio/gearbox) | a real machine, with every sum |
 | [linesman](https://github.com/Archee-Studio/linesman) | the benchmark |
 | [rollout](https://github.com/Archee-Studio/rollout) | the launch videos, and the guide we launch with |
