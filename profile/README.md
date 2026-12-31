@@ -20,6 +20,7 @@ Then more people get to build, and more places get the pump.
 | [gearbox](https://github.com/Archee-Studio/gearbox) | A real gearbox, written as text. Every size, every load, every sum. |
 | [linesman](https://github.com/Archee-Studio/linesman) | Can agents do proper mechanical work yet? |
 | [rollout](https://github.com/Archee-Studio/rollout) | How we launch everything. |
+| [anticook](https://github.com/Archee-Studio/anticook) | Cooks your quota before it goes stale. |
 
 [App](https://app.archee.studio) · [Website](https://archee.studio) · [Docs](https://docs.archee.studio) · [team@archee.studio](mailto:team@archee.studio)
 
