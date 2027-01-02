@@ -7,7 +7,10 @@ At [github.com/Archee-Studio](https://github.com/Archee-Studio). This repository
 | | |
 | --- | --- |
 | [Front page](profile/README.md) | who we are and what we're making |
+| [Contributing](CONTRIBUTING.md) | how to report a break, and how checks run |
 | [Issue forms](.github/ISSUE_TEMPLATE) | report a bug or ask for a feature |
+| [Base check workflow](.github/workflows/base-check.yml) | reusable fast-merge CI workflow |
 | [Security](SECURITY.md) | tell us about a vulnerability, in private |
+| [License](LICENSE) | Apache-2.0 |
 
 <sub>Photo: [NASA](https://images.nasa.gov/details/GRC-1979-C-00404)</sub>

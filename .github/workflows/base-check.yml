@@ -1,0 +1,61 @@
+name: base-check
+on:
+  workflow_call:
+    inputs:
+      cmd:
+        type: string
+        required: false
+        default: just check
+      setup:
+        type: string
+        required: false
+        default: ""
+      os:
+        type: string
+        required: false
+        default: '["ubuntu-latest"]'
+      timeout-minutes:
+        type: number
+        required: false
+        default: 15
+permissions:
+  contents: read
+jobs:
+  superseded:
+    if: github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      skip: ${{ steps.compare.outputs.skip }}
+    steps:
+      - id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if state=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$GITHUB_REF_NAME?per_page=1" --jq .status) && [[ "$state" == ahead ]]; then
+            echo "$GITHUB_REF_NAME has advanced past $GITHUB_SHA. Skipping checks." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+  check:
+    needs: superseded
+    if: ${{ !cancelled() && needs.superseded.outputs.skip != 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'run-ci')) }}
+    concurrency:
+      group: check-${{ github.ref }}-${{ matrix.os }}
+      cancel-in-progress: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.os) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037
+        with:
+          tool: just
+      - if: inputs.setup != ''
+        run: ${{ inputs.setup }}
+      - run: ${{ inputs.cmd }}

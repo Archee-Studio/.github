@@ -17,10 +17,14 @@ Then more people get to build, and more places get the pump.
 | [archee-studio](https://github.com/Archee-Studio/archee-studio) | The open source mechanical agent. |
 | [arc](https://github.com/Archee-Studio/arc) | Machines are just text now. |
 | [cadaver](https://github.com/Archee-Studio/cadaver) | The headless AutoCAD agents love, written in Blood. |
-| [gearbox](https://github.com/Archee-Studio/gearbox) | A real gearbox, written as text. Every size, every load, every sum. |
+| [gearbox](https://github.com/Archee-Studio/gearbox) | We typed a gearbox. |
+| [w16-engine](https://github.com/Archee-Studio/w16-engine) | We typed an engine. |
 | [linesman](https://github.com/Archee-Studio/linesman) | Can agents do proper mechanical work yet? |
+| [anything](https://github.com/Archee-Studio/anything) | GitHub for mechanical engineers. |
 | [rollout](https://github.com/Archee-Studio/rollout) | How we launch everything. |
 | [anticook](https://github.com/Archee-Studio/anticook) | Cooks your quota before it goes stale. |
+| [homebrew-tap](https://github.com/Archee-Studio/homebrew-tap) | brew install a mechanical engineer. |
+| [scoop-bucket](https://github.com/Archee-Studio/scoop-bucket) | scoop install a mechanical engineer. |
 
 [App](https://app.archee.studio) · [Website](https://archee.studio) · [Docs](https://docs.archee.studio) · [team@archee.studio](mailto:team@archee.studio)
 

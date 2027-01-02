@@ -9,13 +9,29 @@ body:
       description: What you did, what you expected and what happened instead.
     validations:
       required: true
+  - type: textarea
+    id: broken_file
+    attributes:
+      label: File that broke
+      description: Attach or paste the smallest file that fails, if you are allowed to share it. Issues are public.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command run
+      description: The exact command or action that triggered the failure.
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
       label: Version and system
       description: For example, 0.1.0 on Windows 11. In the web app, give the page and the time with your time zone.
+    validations:
+      required: true
   - type: textarea
     id: files
     attributes:
-      label: Screenshots or files
+      label: Screenshots or extra logs
       description: Issues are public. Leave out anything you would not share.
