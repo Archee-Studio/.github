@@ -1,0 +1,165 @@
+name: tap-update
+on:
+  workflow_call:
+    inputs:
+      tool:
+        type: string
+        required: true
+      repo:
+        type: string
+        required: true
+      kind:
+        type: string
+        required: true
+      asset:
+        type: string
+        required: true
+      prerelease:
+        type: boolean
+        required: false
+        default: false
+      commit_name:
+        type: string
+        required: false
+        default: ""
+      commit_email:
+        type: string
+        required: false
+        default: ""
+permissions:
+  contents: read
+env:
+  TOOL: ${{ inputs.tool }}
+  REPO: ${{ inputs.repo }}
+  KIND: ${{ inputs.kind }}
+  ASSET: ${{ inputs.asset }}
+  PRERELEASE: ${{ inputs.prerelease }}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      new: ${{ steps.compare.outputs.new }}
+      ready: ${{ steps.asset.outputs.ready }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$KIND" == homebrew ]]; then
+            target="Formula/$ASSET"
+          else
+            target="bucket/$ASSET"
+          fi
+          if [[ "$PRERELEASE" == true || ! -f "$target" ]]; then
+            tag=$(gh release list --repo "$REPO" --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // empty')
+            if [[ -z "$tag" ]]; then exit 0; fi
+            gh release view "$tag" --repo "$REPO" --json tagName,assets > release.json
+          else
+            gh release view --repo "$REPO" --json tagName,assets > release.json
+          fi
+          if ! jq -e --arg file "$ASSET" 'any(.assets[]; .name == $file)' release.json >/dev/null; then
+            if [[ ! -f "$target" ]]; then
+              echo "Waiting for the first $ASSET"
+              exit 0
+            fi
+            echo "Missing $ASSET in release $(jq -r .tagName release.json)" >&2
+            exit 1
+          fi
+          gh release download "$(jq -r .tagName release.json)" --repo "$REPO" --pattern "$ASSET" --dir new
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - id: compare
+        if: steps.asset.outputs.ready == 'true'
+        run: |
+          if [[ "$KIND" == homebrew ]]; then
+            target="Formula/$ASSET"
+          else
+            target="bucket/$ASSET"
+          fi
+          if cmp -s "new/$ASSET" "$target"; then echo new=false; else echo new=true; fi >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: steps.asset.outputs.ready == 'true'
+        with:
+          name: new-${{ inputs.tool }}
+          path: new
+  try_homebrew:
+    needs: look
+    if: inputs.kind == 'homebrew' && needs.look.outputs.ready == 'true' && (needs.look.outputs.new == 'true' || github.event_name != 'schedule')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@7cd5f286fe2cc98357930c0e4d294b1e0239d472
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: new-${{ inputs.tool }}
+          path: new
+      - run: |
+          cp "new/$ASSET" "$(brew --repository archee-studio/tap)/Formula/$ASSET"
+          brew install "archee-studio/tap/$TOOL"
+          brew test "archee-studio/tap/$TOOL"
+  try_scoop:
+    needs: look
+    if: inputs.kind == 'scoop' && needs.look.outputs.ready == 'true' && (needs.look.outputs.new == 'true' || github.event_name != 'schedule')
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ScoopInstaller/Install
+          path: scoop
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: new-${{ inputs.tool }}
+          path: new
+      - shell: pwsh
+        run: |
+          ./scoop/install.ps1 -RunAsAdmin
+          Join-Path $HOME scoop shims | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - shell: pwsh
+        run: scoop install "$PWD/new/$env:ASSET"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: bucket
+          persist-credentials: false
+      - shell: bash
+        run: bash "bucket/.github/try/${ASSET%.json}.sh" "$(jq -r .version "new/$ASSET" | tr -d '\r')"
+  save:
+    needs: [look, try_homebrew, try_scoop]
+    if: ${{ !cancelled() && needs.look.result == 'success' && needs.look.outputs.new == 'true' && github.event_name != 'pull_request' && ((inputs.kind == 'homebrew' && needs.try_homebrew.result == 'success') || (inputs.kind == 'scoop' && needs.try_scoop.result == 'success')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: new-${{ inputs.tool }}
+          path: ${{ inputs.kind == 'homebrew' && 'Formula' || 'bucket' }}
+      - run: |
+          git config user.name "$NAME"
+          git config user.email "$EMAIL"
+          if [[ "$KIND" == homebrew ]]; then
+            target="Formula/$ASSET"
+            version="$(sed -n 's/^  version "\(.*\)"$/\1/p' "$target")"
+          else
+            target="bucket/$ASSET"
+            version="$(jq -r .version "$target")"
+          fi
+          git add "$target"
+          git commit -m "feat: $TOOL $version"
+          git pull --rebase
+          git push
+        env:
+          NAME: ${{ inputs.commit_name }}
+          EMAIL: ${{ inputs.commit_email }}

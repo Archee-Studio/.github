@@ -47,5 +47,6 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || contains(github.event.pull_request.labels.*.name, 'run-ci')
     uses: Archee-Studio/.github/.github/workflows/base-check.yml@main
     with:
+      run_shared_check: true
       cmd: just check
 ```

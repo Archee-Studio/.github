@@ -8,10 +8,14 @@ We build the agents that build the machines that build the world, so that more p
 | --- | --- |
 | `README.md` | what this repository is |
 | `LICENSE` | Apache-2.0 license |
+| `NOTICE` | copyright and license notice |
+| `VERSION` | repository version |
 | `CONTRIBUTING.md` | how to report breaks and how checks run |
 | `profile` | the front page and its banner |
 | `.github/ISSUE_TEMPLATE` | the issue forms for every repository without its own |
+| `.github/scripts/check.ts` | shared repository checker driven by `.github/repo.toml` |
 | `.github/workflows/base-check.yml` | reusable check workflow for fast-merge CI |
+| `.github/workflows/tap-update.yml` | reusable release sync workflow for `homebrew-tap` and `scoop-bucket` |
 | `SECURITY.md` | how to report a vulnerability, for every repository without its own |
 
 - A repository appears on the front page once it is public. Its line there is its GitHub description, word for word.
