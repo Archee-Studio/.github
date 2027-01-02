@@ -52,10 +52,40 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
       - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037
         with:
           tool: just
+      - name: Install cmass
+        if: runner.os == 'Linux' && runner.arch == 'X64'
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/code-mass.tar.gz" https://github.com/haolamnm/code-mass/releases/download/v0.2.0/code-mass-linux-x86_64.tar.gz
+          echo "0db97785bd844d16fe2edf4e931881dc92b7e3726faefa6097fdbbbccae92fe7  $RUNNER_TEMP/code-mass.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/code-mass.tar.gz" -C "$RUNNER_TEMP"
+          bin="$(find "$RUNNER_TEMP" -maxdepth 3 -type f -name code-mass | head -n 1)"
+          install -m 0755 "$bin" "$RUNNER_TEMP/bin/cmass"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Run cmass ratchet
+        if: runner.os == 'Linux' && runner.arch == 'X64'
+        env:
+          EVENT_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            base="origin/$GITHUB_BASE_REF"
+          elif [ -n "$EVENT_BEFORE" ] && [ "$EVENT_BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$EVENT_BEFORE^{commit}" 2>/dev/null; then
+            base="$EVENT_BEFORE"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            base="HEAD~1"
+          else
+            base=""
+          fi
+          if [ -n "$base" ]; then
+            cmass diff "$base"
+          else
+            cmass scan .
+          fi
       - if: inputs.setup != ''
         run: ${{ inputs.setup }}
       - run: ${{ inputs.cmd }}
